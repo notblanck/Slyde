@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+report.md
+.env
+.env.*
+!.env.example
+.vercel/

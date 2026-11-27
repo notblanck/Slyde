@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slyde | PowerPoint analyzer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell"><a class="wordmark" href="/">Slyde<span>.</span></a></div>
+  </header>
+  <main class="shell">
+    <div class="intro-grid">
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Review your<br class="desktop-break"> PowerPoint.</h1>
+        <p>See how much each slide asks your audience to read, what backs it up visually, and how the deck fits your time.</p>
+        <a class="sample-link" href="/api/analyze" download="slyde-sample.pptx">Download a sample deck <span aria-hidden="true">↓</span></a>
+      </section>
+      <form id="upload-form" class="panel" action="/api/analyze" method="post" enctype="multipart/form-data">
+        <h2>Analyze a presentation</h2>
+        <div class="upload-field">
+          <label for="deck">PowerPoint file</label>
+          <input id="deck" name="deck" type="file" accept=".pptx" aria-describedby="file-limit" required>
+          <p id="file-limit" class="hint">.pptx up to 3.9 MB</p>
+        </div>
+        <label for="presentation-type">Presentation type</label>
+        <select id="presentation-type" name="presentation_type" required>
+          <option value="" disabled selected>Choose a type</option>
+          <option>Casual or community talk</option>
+          <option>Business meeting or team update</option>
+          <option>Project review</option>
+          <option>Startup or investor pitch</option>
+          <option>Hackathon demo</option>
+          <option>Academic or research talk</option>
+          <option>Class, training, or workshop</option>
+          <option>Sales or customer proposal</option>
+          <option>Other or unsure</option>
+        </select>
+        <div class="field-row">
+          <div>
+            <label for="audience">Audience <span>optional</span></label>
+            <input id="audience" name="audience" type="text" maxlength="200" placeholder="e.g. my team">
+          </div>
+          <div>
+            <label for="minutes">Time in minutes <span>optional</span></label>
+            <input id="minutes" name="minutes" type="number" min="0.1" max="1440" step="any" placeholder="e.g. 5">
+          </div>
+        </div>
+        <label for="goal">Goal <span>optional</span></label>
+        <input id="goal" name="goal" type="text" maxlength="500" placeholder="e.g. decide whether to extend the pilot">
+        <button type="submit">Analyze slides</button>
+        <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+    <section id="results" class="panel results" aria-labelledby="results-title" hidden>
+      <div class="results-top">
+        <div>
+          <h2 id="results-title" tabindex="-1">Slide analysis</h2>
+          <p id="summary" class="hint"></p>
+        </div>
+        <a id="download-report" class="secondary-button" download="report.md">Download report</a>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Slide measurements">
+        <table>
+          <thead><tr>
+            <th scope="col">Slide</th><th scope="col">Title</th><th scope="col">Title style</th>
+            <th scope="col">Words</th><th scope="col">Bullets</th><th scope="col">Font sizes (pt)</th>
+            <th scope="col">Images</th><th scope="col">Charts</th><th scope="col">Diagrams</th>
+            <th scope="col">Tables</th><th scope="col">Words / visual</th>
+          </tr></thead>
+          <tbody id="slide-rows"></tbody>
+        </table>
+      </div>
+      <p class="hint">Title styles are estimates. PowerPoint’s autofit can change the font size you see.</p>
+    </section>
+  </main>
+</body>
+</html>

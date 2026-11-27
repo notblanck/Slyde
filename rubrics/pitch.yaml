@@ -1,4 +1,8 @@
 label: Startup or investor pitch
+revision:
+  sections: [Opportunity, Customer problem, Solution, Proof, Funding ask]
+  evidence_slot: 4
+  next_step: "[ADD: amount to raise, use of funds, and target milestone]"
 rules:
   - id: text-density
     description: The pitch slide is hard to scan quickly

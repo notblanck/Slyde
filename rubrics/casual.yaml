@@ -1,4 +1,7 @@
 label: Casual or community talk
+revision:
+  sections: [Opening, The story, An example, Why it matters, Takeaway]
+  next_step: "[ADD: the one idea you want the audience to remember]"
 rules:
   - id: text-density
     description: Too much on-screen reading for a casual talk

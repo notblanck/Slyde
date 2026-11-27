@@ -42,6 +42,12 @@ button:hover { background: #0d5139; }
 button:disabled { opacity: .7; cursor: wait; }
 .secondary-button { display: inline-block; white-space: nowrap; text-decoration: none; border: 1px solid var(--border); color: var(--accent); }
 .secondary-button:hover { background: #f0f5f2; }
+.download-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.primary-action { background: var(--accent); border-color: var(--accent); color: #fff; }
+.primary-action:hover { background: #0d5139; }
+.revision-details { margin-top: 16px; }
+.revision-details summary { color: var(--accent); font-weight: 650; cursor: pointer; }
+.revision-details ul { padding-left: 22px; line-height: 1.5; font-size: .9rem; }
 :focus-visible { outline: 3px solid #247b5b; outline-offset: 3px; }
 .status { margin-top: 10px; color: var(--muted); font-size: .9rem; }
 .status.error { color: #9b261f; }

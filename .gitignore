@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 report.md
+corrected_deck.pptx
 .env
 .env.*
 !.env.example

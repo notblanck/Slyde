@@ -112,9 +112,10 @@ class AnalyzerTests(unittest.TestCase):
 
     def test_cli_writes_a_report_for_the_small_sample(self):
         output = self.directory / "sample_report.md"
+        revised = self.directory / "revised.pptx"
         result = subprocess.run(
             [sys.executable, str(PROJECT / "slyde.py"), str(PROJECT / "samples/small_sample.pptx"),
-             "--type", "meeting", "--minutes", "5", "--report", str(output)],
+             "--type", "meeting", "--minutes", "5", "--report", str(output), "--deck-output", str(revised)],
             check=True, capture_output=True, text=True,
         )
 
@@ -124,6 +125,8 @@ class AnalyzerTests(unittest.TestCase):
         self.assertIn("Likely takeaway", report)
         self.assertIn("Words per visual", report)
         self.assertIn("The update has too much detail for a live meeting", report)
+        self.assertIn("What changed and why", report)
+        self.assertEqual(len(Presentation(revised).slides), 5)
 
     def test_cli_rejects_invalid_pptx_without_writing_report(self):
         self.path.write_text("Not a PowerPoint file", encoding="utf-8")

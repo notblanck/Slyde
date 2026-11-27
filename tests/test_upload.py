@@ -1,5 +1,9 @@
+from base64 import b64decode
+from io import BytesIO
 from pathlib import Path
 import unittest
+
+from pptx import Presentation
 
 from api.analyze import UploadError, analyze_upload
 
@@ -32,6 +36,9 @@ class UploadTests(unittest.TestCase):
         self.assertIn("0.60 slides/min", result["report"])
         self.assertIn("The update has too much detail for a live meeting", result["report"])
         self.assertEqual(result["findings"][0]["slide"], 1)
+        self.assertEqual(result["corrected_slide_count"], 5)
+        self.assertEqual(len(Presentation(BytesIO(b64decode(result["corrected_deck"]))).slides), 5)
+        self.assertIn("What changed and why", result["report"])
 
     def test_rejects_upload_with_wrong_extension(self):
         with self.assertRaisesRegex(UploadError, r"ending in .pptx"):

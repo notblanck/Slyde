@@ -1,4 +1,7 @@
 label: Other or unsure
+revision:
+  sections: [Overview, Context, Evidence, What it means, Takeaway]
+  next_step: "[ADD: the one takeaway or next step]"
 rules:
   - id: text-density
     description: Too much text on one slide

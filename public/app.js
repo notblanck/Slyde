@@ -3,9 +3,10 @@ const statusMessage = document.querySelector('#status');
 const submitButton = form.querySelector('button');
 const results = document.querySelector('#results');
 const download = document.querySelector('#download-report');
+const downloadDeck = document.querySelector('#download-deck');
 const presentationType = document.querySelector('#presentation-type');
 const maxUploadBytes = 3_900_000;
-let reportUrl;
+const pptxType = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 
 function setStatus(message, isError = false) {
   statusMessage.textContent = message;
@@ -55,12 +56,32 @@ function showFindings(findings) {
   }
 }
 
+function setDownload(link, blob) {
+  const oldUrl = link.getAttribute('href');
+  if (oldUrl) URL.revokeObjectURL(oldUrl);
+  link.href = URL.createObjectURL(blob);
+}
+
+function showRevision(data) {
+  const bytes = Uint8Array.from(atob(data.corrected_deck), character => character.charCodeAt(0));
+  setDownload(downloadDeck, new Blob([bytes], { type: pptxType }));
+  document.querySelector('#revision-summary').textContent = `What changed in the ${data.corrected_slide_count}-slide PowerPoint`;
+  const list = document.querySelector('#revision-changes');
+  list.replaceChildren();
+  for (const change of data.changes) {
+    const item = document.createElement('li');
+    item.textContent = change;
+    list.append(item);
+  }
+}
+
 function showResults(data) {
   const timing = data.minutes ? ` · ${(data.slides.length / data.minutes).toFixed(2)} slides/min` : '';
   document.querySelector('#summary').textContent =
     `${data.filename} · ${data.slides.length} slides · ${data.presentation_type}${timing}`;
 
   showFindings(data.findings);
+  showRevision(data);
   const body = document.querySelector('#slide-rows');
   body.replaceChildren();
   for (const slide of data.slides) {
@@ -75,9 +96,7 @@ function showResults(data) {
     for (const value of values) row.insertCell().textContent = value;
   }
 
-  if (reportUrl) URL.revokeObjectURL(reportUrl);
-  reportUrl = URL.createObjectURL(new Blob([data.report], { type: 'text/markdown;charset=utf-8' }));
-  download.href = reportUrl;
+  setDownload(download, new Blob([data.report], { type: 'text/markdown;charset=utf-8' }));
   results.hidden = false;
   document.querySelector('#results-title').focus();
 }
@@ -97,11 +116,12 @@ form.addEventListener('submit', async (event) => {
   }
 
   submitButton.disabled = true;
-  setStatus('Reading your slides…');
+  setStatus('Reviewing your slides and building the revised PowerPoint…');
   try {
     const response = await fetch('/api/analyze', { method: 'POST', body: fields });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok || !Array.isArray(data.slides) || !Array.isArray(data.findings)) {
+    if (!response.ok || !Array.isArray(data.slides) || !Array.isArray(data.findings)
+        || !Array.isArray(data.changes) || !data.corrected_deck) {
       setStatus(data.error || 'The analysis could not finish. Try uploading the file again.', true);
       return;
     }

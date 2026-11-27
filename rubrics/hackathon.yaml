@@ -1,4 +1,7 @@
 label: Hackathon demo
+revision:
+  sections: [Challenge, User need, Demo, What works, Takeaway]
+  next_step: "[ADD: what the judges should remember about the demo]"
 rules:
   - id: text-density
     description: Text is taking space away from the demo

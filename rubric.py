@@ -76,6 +76,20 @@ def load_rubrics(directory=RUBRIC_DIRECTORY):
             or not rubric["label"].strip() or not isinstance(rubric.get("rules"), list)
         ):
             raise RubricConfigError(f"{path.name}: add a label and a list of rules")
+        if "revision" in rubric:
+            revision = rubric["revision"]
+            if not isinstance(revision, dict):
+                raise RubricConfigError(f"{path.name}: revision must contain named fields")
+            sections = revision.get("sections")
+            if not isinstance(sections, list) or len(sections) != 5 or any(
+                not isinstance(label, str) or not label.strip() or len(label) > 38 for label in sections
+            ):
+                raise RubricConfigError(f"{path.name}: revision needs five short section names")
+            next_step = revision.get("next_step")
+            if not isinstance(next_step, str) or not next_step.startswith("[ADD:") or not next_step.endswith("]"):
+                raise RubricConfigError(f"{path.name}: revision.next_step needs an [ADD: …] placeholder")
+            if revision.get("evidence_slot", 3) not in (3, 4):
+                raise RubricConfigError(f"{path.name}: revision.evidence_slot must be 3 or 4")
         seen = set()
         for rule in rubric["rules"]:
             _validate_rule(rule, path)

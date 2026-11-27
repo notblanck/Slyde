@@ -1,4 +1,7 @@
 label: Business meeting or team update
+revision:
+  sections: [Update, Context, What we know, Open questions, Decision]
+  next_step: "[ADD: the decision, owner, and date]"
 rules:
   - id: text-density
     description: The update has too much detail for a live meeting

@@ -248,7 +248,11 @@ def _analyze_slide(slide, number, presentation):
 
 def analyze_deck(source: Path | BytesIO) -> list[SlideAnalysis]:
     """Return one analysis per slide, in presentation order."""
-    presentation = Presentation(source)
+    return analyze_presentation(Presentation(source))
+
+
+def analyze_presentation(presentation) -> list[SlideAnalysis]:
+    """Measure an already opened PowerPoint file."""
     return [
         _analyze_slide(slide, number, presentation)
         for number, slide in enumerate(presentation.slides, start=1)

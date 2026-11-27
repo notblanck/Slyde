@@ -1,4 +1,7 @@
 label: Project review
+revision:
+  sections: [Status, Plan, Progress, Risks, Next steps]
+  next_step: "[ADD: the decision, next milestone, and owner]"
 rules:
   - id: missing-visual
     description: Show project status in a form people can compare

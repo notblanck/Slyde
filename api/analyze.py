@@ -1,5 +1,6 @@
 """Accept a PowerPoint upload and return the analyzer's report as JSON."""
 
+from base64 import b64encode
 from dataclasses import asdict
 from email import policy
 from email.parser import BytesParser
@@ -12,9 +13,11 @@ from pathlib import Path, PurePath
 from zipfile import BadZipFile, ZipFile
 
 from lxml.etree import XMLSyntaxError
+from pptx import Presentation
 from pptx.exc import PackageNotFoundError
 
-from analyzer import analyze_deck
+from analyzer import analyze_presentation
+from generator import create_revision
 from rubric import RubricConfigError, load_rubrics, review_slides, rules_for
 from slyde import format_report
 
@@ -89,12 +92,14 @@ def analyze_upload(content_type, body):
     presentation_type = _form_text(form, "presentation_type", 100) or "general"
     if presentation_type not in rubrics:
         raise UploadError("Choose a presentation type from the dropdown.")
+    rubric = rubrics[presentation_type]
     context = {
-        "Presentation type": rubrics[presentation_type]["label"],
+        "Presentation type": rubric["label"],
         "Audience": _form_text(form, "audience", 200),
         "Goal": _form_text(form, "goal", 500),
     }
-    slides = analyze_deck(source)
+    original = Presentation(source)
+    slides = analyze_presentation(original)
     rows = []
     for slide in slides:
         slide.title = slide.title[:MAX_TITLES_CHARS]
@@ -103,14 +108,22 @@ def analyze_upload(content_type, body):
         row["words_per_visual"] = slide.words_per_visual
         rows.append(row)
 
-    findings = review_slides(slides, minutes, rules_for(rubrics, presentation_type))
+    rules = rules_for(rubrics, presentation_type)
+    findings = review_slides(slides, minutes, rules)
+    revision = create_revision(
+        original, slides, rules, rubric.get("revision", rubrics["general"].get("revision")), findings,
+        goal=context["Goal"], audience=context["Audience"], minutes=minutes,
+    )
     return {
         "filename": filename,
         "minutes": minutes,
         "presentation_type": context["Presentation type"],
         "slides": rows,
         "findings": [asdict(finding) for finding in findings],
-        "report": format_report(filename, slides, minutes, context, findings),
+        "report": format_report(filename, slides, minutes, context, findings, revision.changes),
+        "corrected_deck": b64encode(revision.pptx).decode("ascii"),
+        "corrected_slide_count": revision.slide_count,
+        "changes": revision.changes,
     }
 
 

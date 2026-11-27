@@ -1,4 +1,7 @@
 label: Academic or research talk
+revision:
+  sections: [Research question, Method, Main finding, Implications, Conclusion]
+  next_step: "[ADD: the main finding, its implication, and an important limit]"
 rules:
   - id: text-density
     description: Too much research detail is competing for attention

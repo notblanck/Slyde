@@ -1,4 +1,7 @@
 label: Sales or customer proposal
+revision:
+  sections: [Buyer outcome, Customer need, Proof, Proposal, Next step]
+  next_step: "[ADD: one next step and who will follow up]"
 rules:
   - id: text-density
     description: The customer-facing slide is too dense

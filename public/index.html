@@ -14,8 +14,8 @@
   <main class="shell">
     <div class="intro-grid">
       <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">Review your<br class="desktop-break"> PowerPoint.</h1>
-        <p>Find what to fix based on your presentation type, from crowded slides to pacing and readability.</p>
+        <h1 id="page-title">Refine your<br class="desktop-break"> PowerPoint.</h1>
+        <p>Upload your slides to get a shorter, editable PowerPoint and a report explaining what to fix.</p>
         <a class="sample-link" href="/api/analyze" download="slyde-sample.pptx">Download a sample deck <span aria-hidden="true">↓</span></a>
       </section>
       <form id="upload-form" class="panel" action="/api/analyze" method="post" enctype="multipart/form-data">
@@ -41,7 +41,7 @@
         </div>
         <label for="goal">Goal <span>optional</span></label>
         <input id="goal" name="goal" type="text" maxlength="500" placeholder="e.g. decide whether to extend the pilot">
-        <button type="submit" disabled>Analyze slides</button>
+        <button type="submit" disabled>Review and rebuild</button>
         <p id="status" class="status" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
@@ -51,8 +51,15 @@
           <h2 id="results-title" tabindex="-1">Slide analysis</h2>
           <p id="summary" class="hint"></p>
         </div>
-        <a id="download-report" class="secondary-button" download="report.md">Download report</a>
+        <div class="download-actions">
+          <a id="download-deck" class="secondary-button primary-action" download="corrected_deck.pptx">Download revised PowerPoint</a>
+          <a id="download-report" class="secondary-button" download="report.md">Download report</a>
+        </div>
       </div>
+      <details class="revision-details">
+        <summary id="revision-summary">What changed in the revised PowerPoint</summary>
+        <ul id="revision-changes"></ul>
+      </details>
       <div class="findings-block">
         <h3>Suggested fixes</h3>
         <p id="no-findings" class="hint" hidden>The measurable checks found no issues for this rubric.</p>

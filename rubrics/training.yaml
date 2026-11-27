@@ -1,4 +1,7 @@
 label: Class, training, or workshop
+revision:
+  sections: [Learning goal, What you need, Worked example, Try it, Review]
+  next_step: "[ADD: a practice task or check for understanding]"
 rules:
   - id: bullet-load
     description: Too many instructions are visible at once

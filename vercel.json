@@ -3,7 +3,7 @@
   "framework": null,
   "functions": {
     "api/analyze.py": {
-      "includeFiles": "samples/small_sample.pptx",
+      "includeFiles": "{samples/small_sample.pptx,rubrics/**}",
       "excludeFiles": "{samples/introduction_to_open_science.pptx,tests/**}"
     }
   }

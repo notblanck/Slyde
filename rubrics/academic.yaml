@@ -1,0 +1,29 @@
+label: Academic or research talk
+rules:
+  - id: text-density
+    description: Too much research detail is competing for attention
+    check:
+      kind: word_limit
+      limit: 55
+    severity: medium
+    why: Reading methods or results line by line makes it harder to hear what they demonstrate.
+    fix: Keep the result and the method detail needed to interpret it. Put protocols, definitions, and secondary results in notes or backup.
+    source: https://www.writing.engr.psu.edu/speaking.html
+  - id: question-method-evidence
+    description: The conclusion needs a clear path from question to evidence
+    check:
+      kind: semantic
+      question: Does the talk connect the research question, the method, the main finding, and the limits of what the evidence supports?
+    severity: high
+    why: The audience cannot judge the conclusion if it is unclear where the evidence came from or what it can establish.
+    fix: State the question early, pair the central result with its evidence, and state the most important qualification.
+    source: https://www.writing.engr.psu.edu/speaking.html
+  - id: closing
+    description: The final slide needs a defensible research takeaway
+    check:
+      kind: semantic
+      question: Does the ending state the main finding, its implication for this audience, and an important limit or open question?
+    severity: medium
+    why: A slide that only thanks the audience leaves the main finding out of the conversation that follows.
+    fix: Keep a short, evidence-backed conclusion on the screen during questions.
+    source: https://threeminutethesis.uq.edu.au/watch-3mt

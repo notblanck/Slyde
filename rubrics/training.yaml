@@ -1,0 +1,29 @@
+label: Class, training, or workshop
+rules:
+  - id: bullet-load
+    description: Too many instructions are visible at once
+    check:
+      kind: bullet_limit
+      limit: 4
+    severity: medium
+    why: Learners may be trying to remember instructions while following the demonstration, which makes it easy to lose their place.
+    fix: Group instructions into short steps and pair each step with its example. Reveal the next step when the learner needs it.
+    source: https://www.cambridge.org/core/books/multimedia-learning/E9595926786F5DEA326A3774D2F23DB2/listing
+  - id: opening
+    description: Learners need a concrete objective
+    check:
+      kind: semantic
+      question: Does the opening say what learners should be able to do by the end, in terms they understand?
+    severity: high
+    why: Learners cannot tell which information matters or whether they can apply it without a clear target.
+    fix: Start with one observable outcome and a simple example of where learners would use it.
+    source: https://openeconomics.zbw.eu/en/teaching/
+  - id: practice
+    description: Learners need a chance to apply the material
+    check:
+      kind: semantic
+      question: Do the examples build toward a practical exercise, question, or short check for understanding?
+    severity: medium
+    why: Following an explanation can feel like understanding even when the learner cannot yet do the task.
+    fix: Show one worked example, then give learners a similar task or ask them to explain the next step.
+    source: https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1202_4

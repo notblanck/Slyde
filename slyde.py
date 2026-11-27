@@ -11,6 +11,7 @@ from lxml.etree import XMLSyntaxError
 from pptx.exc import PackageNotFoundError
 
 from analyzer import analyze_deck
+from rubric import RubricConfigError, load_rubrics, review_slides, rules_for
 
 
 def _positive_minutes(value):
@@ -28,7 +29,7 @@ def _markdown_text(value):
     return re.sub(r"([\\`*_\[\]~])", r"\\\1", text)
 
 
-def format_report(filename, slides, minutes, context=None):
+def format_report(filename, slides, minutes, context=None, findings=()):
     sections = [
         "# Slyde slide analysis",
         "",
@@ -40,7 +41,25 @@ def format_report(filename, slides, minutes, context=None):
             sections.append(f"- {label}: {_markdown_text(value)}")
     if minutes is not None:
         sections.append(f"- Time limit: {minutes:g} min · {len(slides) / minutes:.2f} slides/min")
+    sections.extend(["", "## Suggested fixes", ""])
+    if not findings:
+        sections.extend(["The measurable checks found no issues for this rubric.", ""])
+    for finding in findings:
+        location = f"Slide {finding.slide}" if finding.slide is not None else "Whole deck"
+        sections.extend([
+            f"### {finding.severity.capitalize()} · {location} · {_markdown_text(finding.description)}",
+            "",
+            _markdown_text(finding.observed),
+            "",
+            f"**Why it matters** {_markdown_text(finding.why)}",
+            "",
+            f"**Fix** {_markdown_text(finding.fix)}",
+            "",
+        ])
+        if finding.source:
+            sections.extend([f"[Guideline source](<{finding.source}>)", ""])
     sections.extend([
+        "## Slide measurements",
         "",
         "| Slide | Title | Title style | Words | Bullets | Font sizes (pt) | Images | Charts | Diagrams | Tables | Words per visual |",
         "| ---: | --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |",
@@ -67,8 +86,11 @@ def format_report(filename, slides, minutes, context=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Measure the contents of a PowerPoint deck.")
+    parser = argparse.ArgumentParser(description="Review a PowerPoint deck with an editable rubric.")
     parser.add_argument("deck", type=Path, help="PowerPoint file ending in .pptx")
+    parser.add_argument("--type", default="general", help="rubric name, such as meeting, pitch, or academic")
+    parser.add_argument("--audience", help="who will see the presentation")
+    parser.add_argument("--goal", help="what the presentation should achieve")
     parser.add_argument("--minutes", type=_positive_minutes, help="presentation time limit")
     parser.add_argument("--report", type=Path, default=Path("report.md"), help="output Markdown path")
     args = parser.parse_args()
@@ -79,14 +101,24 @@ def main():
         parser.error("the report filename must end in .md")
 
     try:
+        rubrics = load_rubrics()
+    except RubricConfigError as error:
+        parser.error(str(error))
+    if args.type not in rubrics:
+        parser.error(f"unknown presentation type {args.type!r}. Choose from {', '.join(rubrics)}")
+
+    try:
         if args.report.exists() and args.report.samefile(args.deck):
             parser.error("the report must be a different file from the presentation")
         slides = analyze_deck(args.deck)
     except (BadZipFile, KeyError, OSError, PackageNotFoundError, ValueError, XMLSyntaxError):
         parser.error(f"could not read {args.deck} as a PowerPoint presentation")
 
+    context = {"Presentation type": rubrics[args.type]["label"], "Audience": args.audience, "Goal": args.goal}
+    findings = review_slides(slides, args.minutes, rules_for(rubrics, args.type))
     try:
-        args.report.write_text(format_report(args.deck.name, slides, args.minutes), encoding="utf-8")
+        report = format_report(args.deck.name, slides, args.minutes, context, findings)
+        args.report.write_text(report, encoding="utf-8")
     except OSError as error:
         parser.error(f"could not save {args.report}: {error.strerror}")
 

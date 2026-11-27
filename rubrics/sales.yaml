@@ -1,0 +1,29 @@
+label: Sales or customer proposal
+rules:
+  - id: text-density
+    description: The customer-facing slide is too dense
+    check:
+      kind: word_limit
+      limit: 38
+    severity: medium
+    why: A customer can miss which details relate to their problem while scanning product features or technical language.
+    fix: State the buyer outcome in the headline and show one relevant proof point or workflow. Move specifications to backup.
+    source: https://trailhead.salesforce.com/content/learn/modules/relationship-selling/create-the-sales-presentation
+  - id: customer-proof
+    description: The proposal needs proof tied to the buyer’s problem
+    check:
+      kind: semantic
+      question: Does the deck frame the customer's actual need and use a relevant case, example, or result to show how the proposal addresses it?
+    severity: high
+    why: A buyer needs evidence tailored to their situation before they can justify the next step.
+    fix: State the buyer’s priority, show the proposed solution in that context, and use only evidence present in the original deck.
+    source: https://trailhead.salesforce.com/content/learn/modules/relationship-selling/create-the-sales-presentation
+  - id: closing
+    description: The buyer needs a specific next step
+    check:
+      kind: semantic
+      question: Does the close give the buyer one clear next step and say who will do what?
+    severity: high
+    why: A positive sales conversation can stall if neither side knows who needs to act.
+    fix: Close with one concrete next step such as setting a demo, agreeing on pilot criteria, or booking a decision meeting.
+    source: https://trailhead.salesforce.com/content/learn/modules/relationship-selling/create-the-sales-presentation

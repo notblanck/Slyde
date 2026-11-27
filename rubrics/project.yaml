@@ -1,0 +1,29 @@
+label: Project review
+rules:
+  - id: missing-visual
+    description: Show project status in a form people can compare
+    check:
+      kind: visual_required
+      limit: 20
+    severity: medium
+    why: Stakeholders can miss delays or gaps when the plan and actual progress are buried in prose.
+    fix: Put the relevant milestones on a timeline or create a short plan-versus-actual table using values from the deck.
+    source: https://www.atlassian.com/agile/project-management/status-report/
+  - id: progress-against-plan
+    description: Progress needs a baseline
+    check:
+      kind: semantic
+      question: Does the review compare actual progress with the plan and explain the impact of any deviation?
+    severity: high
+    why: The audience cannot tell whether the project is on track from activity alone.
+    fix: Include the planned milestone, current status, and effect on the goal. Call out any information still needed.
+    source: https://www.atlassian.com/agile/project-management/status-report/
+  - id: closing
+    description: Risks and decisions need an owner and timing
+    check:
+      kind: semantic
+      question: Does the review identify the biggest risk, who owns its next action, and any decision required from the audience?
+    severity: high
+    why: Unowned blockers can survive the review and become surprises at the next milestone.
+    fix: Close with the top risk and decision or next action. State the owner and date if they are known.
+    source: https://www.atlassian.com/agile/project-management/status-report/

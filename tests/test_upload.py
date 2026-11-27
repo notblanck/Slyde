@@ -12,7 +12,7 @@ def upload_body(filename="sample.pptx", minutes="5"):
     parts = [
         f'Content-Disposition: form-data; name="deck"; filename="{filename}"\r\n\r\n'.encode()
         + SAMPLE.read_bytes(),
-        b'Content-Disposition: form-data; name="presentation_type"\r\n\r\nBusiness meeting',
+        b'Content-Disposition: form-data; name="presentation_type"\r\n\r\nmeeting',
         b'Content-Disposition: form-data; name="audience"\r\n\r\nTeam leads',
         f'Content-Disposition: form-data; name="minutes"\r\n\r\n{minutes}'.encode(),
     ]
@@ -27,9 +27,11 @@ class UploadTests(unittest.TestCase):
         self.assertEqual(len(result["slides"]), 3)
         self.assertEqual(result["slides"][1]["charts"], 1)
         self.assertNotIn("text", result["slides"][0])
-        self.assertIn("Presentation type: Business meeting", result["report"])
+        self.assertIn("Presentation type: Business meeting or team update", result["report"])
         self.assertIn("Audience: Team leads", result["report"])
         self.assertIn("0.60 slides/min", result["report"])
+        self.assertIn("The update has too much detail for a live meeting", result["report"])
+        self.assertEqual(result["findings"][0]["slide"], 1)
 
     def test_rejects_upload_with_wrong_extension(self):
         with self.assertRaisesRegex(UploadError, r"ending in .pptx"):

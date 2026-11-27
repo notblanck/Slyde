@@ -1,0 +1,29 @@
+label: Casual or community talk
+rules:
+  - id: text-density
+    description: Too much on-screen reading for a casual talk
+    check:
+      kind: word_limit
+      limit: 30
+    severity: medium
+    why: People listening to a story can lose the thread when a slide asks them to read a paragraph.
+    fix: Keep a photo, short phrase, or single example on screen. Tell the story aloud.
+    source: https://www.ted.com/tedx/organizer-guide/prepare-speakers-and-program
+  - id: opening
+    description: The talk needs a relatable opening
+    check:
+      kind: semantic
+      question: Does the opening connect to something this audience already knows, cares about, or has experienced?
+    severity: high
+    why: A formal background dump can make a casual audience tune out before the story becomes relevant.
+    fix: Start with a brief personal moment, a familiar example, or a question that leads to the main idea.
+    source: https://www.ted.com/tedx/organizer-guide/prepare-speakers-and-program
+  - id: closing
+    description: A casual talk needs one idea worth remembering
+    check:
+      kind: semantic
+      question: Does the last slide give the audience one clear idea or a fitting invitation to reflect?
+    severity: medium
+    why: A string of new takeaways at the end makes the main idea harder to remember.
+    fix: Return to the opening example and finish with one line that captures what it means.
+    source: https://www.resonatebook.com/

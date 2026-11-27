@@ -15,6 +15,7 @@ from lxml.etree import XMLSyntaxError
 from pptx.exc import PackageNotFoundError
 
 from analyzer import analyze_deck
+from rubric import RubricConfigError, load_rubrics, review_slides, rules_for
 from slyde import format_report
 
 
@@ -84,8 +85,12 @@ def analyze_upload(content_type, body):
     except ValueError as error:
         raise UploadError("Enter a time limit between 0.1 and 1440 minutes.") from error
 
+    rubrics = load_rubrics()
+    presentation_type = _form_text(form, "presentation_type", 100) or "general"
+    if presentation_type not in rubrics:
+        raise UploadError("Choose a presentation type from the dropdown.")
     context = {
-        "Presentation type": _form_text(form, "presentation_type", 100),
+        "Presentation type": rubrics[presentation_type]["label"],
         "Audience": _form_text(form, "audience", 200),
         "Goal": _form_text(form, "goal", 500),
     }
@@ -98,17 +103,30 @@ def analyze_upload(content_type, body):
         row["words_per_visual"] = slide.words_per_visual
         rows.append(row)
 
+    findings = review_slides(slides, minutes, rules_for(rubrics, presentation_type))
     return {
         "filename": filename,
         "minutes": minutes,
         "presentation_type": context["Presentation type"],
         "slides": rows,
-        "report": format_report(filename, slides, minutes, context),
+        "findings": [asdict(finding) for finding in findings],
+        "report": format_report(filename, slides, minutes, context, findings),
     }
 
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path.partition("?")[2] == "types=1":
+            try:
+                rubrics = load_rubrics()
+            except RubricConfigError:
+                self._json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "Slyde couldn’t load the presentation types."})
+                return
+            types = [{"id": name, "label": data["label"]} for name, data in rubrics.items() if name != "general"]
+            types.sort(key=lambda item: item["label"])
+            types.append({"id": "general", "label": rubrics["general"]["label"]})
+            self._json(HTTPStatus.OK, {"types": types})
+            return
         sample = SAMPLE_PATH.read_bytes()
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.presentationml.presentation")
@@ -130,6 +148,8 @@ class handler(BaseHTTPRequestHandler):
             result = analyze_upload(self.headers.get("Content-Type", ""), self.rfile.read(int(length)))
         except UploadError as error:
             self._json(HTTPStatus.BAD_REQUEST, {"error": str(error)})
+        except RubricConfigError:
+            self._json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "Slyde couldn’t load the review rules."})
         except (BadZipFile, KeyError, OSError, PackageNotFoundError, XMLSyntaxError, RuntimeError, ValueError):
             self._json(HTTPStatus.BAD_REQUEST, {"error": "Slyde couldn’t read this PowerPoint file."})
         else:

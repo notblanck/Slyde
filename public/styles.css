@@ -47,6 +47,15 @@ button:disabled { opacity: .7; cursor: wait; }
 .status.error { color: #9b261f; }
 .results { margin-top: 26px; }
 .results-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.findings-block { margin-top: 22px; }
+.findings-block h3 { margin: 0 0 10px; font-size: 1.08rem; }
+.findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.findings li { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.findings h4 { display: inline; margin: 0 8px 0 0; }
+.findings p { margin-top: 6px; line-height: 1.45; font-size: .88rem; }
+.severity { display: inline-block; text-transform: capitalize; border-radius: 5px; padding: 2px 5px; color: var(--accent); background: #e3f3eb; font-size: .78rem; }
+.severity-high { color: #8e251f; background: #fcebe9; }
+.severity-medium { color: #73511b; background: #fcf2db; }
 .table-scroll { overflow-x: auto; margin-top: 18px; }
 table { width: 100%; border-collapse: collapse; font-size: .84rem; }
 th, td { padding: 10px 9px; text-align: left; border-bottom: 1px solid var(--border); }

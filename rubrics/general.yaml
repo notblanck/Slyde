@@ -1,0 +1,82 @@
+label: Other or unsure
+rules:
+  - id: text-density
+    description: Too much text on one slide
+    check:
+      kind: word_limit
+      limit: 48
+    severity: medium
+    why: People have to read the slide and listen to you at the same time, so the main point is easy to miss.
+    fix: Keep the main point and one useful piece of evidence on the slide. Move supporting detail to speaker notes or an appendix.
+    source: https://www.cambridge.org/core/books/multimedia-learning/E9595926786F5DEA326A3774D2F23DB2/listing
+  - id: bullet-load
+    description: Too many bullets compete for attention
+    check:
+      kind: bullet_limit
+      limit: 5
+    severity: medium
+    why: A long list makes the audience work out which items matter while the talk moves on.
+    fix: Keep the two or three points needed to understand the slide. If the bullets describe a process, draw the steps.
+    source: https://www.writing.engr.psu.edu/speaking.html
+  - id: small-type
+    description: Check text readability
+    check:
+      kind: minimum_font
+      limit: 18
+    severity: low
+    why: Small type is hard to read from the back of a room or in a shared-screen window.
+    fix: Find the small text and enlarge anything the audience must read. Move long detail to the notes or an appendix.
+    source: https://www.ted.com/ideas/6-dos-and-donts-for-next-level-slides-from-a-ted-presentation-expert/
+  - id: missing-visual
+    description: A text-heavy slide could use visual evidence
+    check:
+      kind: visual_required
+      limit: 25
+    severity: low
+    why: A relevant chart, image, or diagram can make a pattern or relationship easier to see than prose alone.
+    fix: Replace some text with a simple visual that supports the headline, such as a comparison chart or a diagram of the steps.
+    source: https://www.cambridge.org/core/books/multimedia-learning/E9595926786F5DEA326A3774D2F23DB2/listing
+  - id: takeaway-title
+    description: The headline could state the takeaway
+    check:
+      kind: takeaway_title
+      scope: body
+    severity: medium
+    why: A topic label leaves the audience to infer what they are supposed to learn from the slide.
+    fix: Write one short sentence that states the point the slide supports. Keep a question when the slide is meant to start discussion.
+    source: https://www.writing.engr.psu.edu/speaking.html
+  - id: pace
+    description: The number of slides may crowd the time available
+    check:
+      kind: slides_per_minute
+      limit: 2
+    severity: high
+    why: A rushed talk gives the audience less time to follow evidence, ask questions, or absorb the conclusion.
+    fix: Rehearse against the stated time limit. Move detail to backup slides and reserve time for the ending.
+  - id: opening
+    description: The opening needs to establish relevance
+    check:
+      kind: semantic
+      question: Does the opening show who should care and why this topic matters to them now?
+    severity: high
+    why: An audience that cannot place the topic has little reason to follow the next few slides.
+    fix: Open with a relevant example, question, decision, or credible piece of evidence that sets up the main idea.
+    source: https://www.resonatebook.com/
+  - id: single-idea
+    description: Each slide should make one main point
+    check:
+      kind: semantic
+      question: Do the headline, text, and visual on each slide support the same main point?
+    severity: medium
+    why: Unrelated details make it harder to see which evidence supports the message.
+    fix: Keep the evidence for one point together. Split a second point into another slide or put it in the notes.
+    source: https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1202_4
+  - id: closing
+    description: The closing needs a clear takeaway or next action
+    check:
+      kind: semantic
+      question: Does the ending tell this audience what to remember, decide, or do next?
+    severity: high
+    why: A vague ending makes it easy to leave without understanding the conclusion or the expected next step.
+    fix: End on one sentence that names the takeaway or action. Include an owner and timing when the action calls for them.
+    source: https://www.ted.com/tedx/organizer-guide/prepare-speakers-and-program

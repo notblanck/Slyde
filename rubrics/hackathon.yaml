@@ -1,0 +1,29 @@
+label: Hackathon demo
+rules:
+  - id: text-density
+    description: Text is taking space away from the demo
+    check:
+      kind: word_limit
+      limit: 28
+    severity: medium
+    why: Judges have limited time to see what the team actually built and how it works.
+    fix: Turn the feature list into one user walkthrough with a screenshot, demo cue, or clearly labeled prototype.
+    source: https://github.com/MLH/mlh-policies/blob/main/standard-hackathon-rules.md
+  - id: pace
+    description: The schedule may leave too little time to demo
+    check:
+      kind: slides_per_minute
+      limit: 1.5
+    severity: high
+    why: Moving through too many slides leaves little time to show a working flow or answer judges’ questions.
+    fix: Keep the problem setup short and reserve time for the demo and the event’s judging criteria.
+    source: https://github.com/MLH/mlh-hackathon-organizer-guide/blob/master/general-information/judging-and-submissions/judging-plan.md
+  - id: working-demo
+    description: Judges need to see what works today
+    check:
+      kind: semantic
+      question: Does the deck show one concrete use case and distinguish working functionality from mockups or plans?
+    severity: high
+    why: Judges need evidence of what the team achieved during the event.
+    fix: Walk through one task with a real output. Identify mockups and future work separately.
+    source: https://github.com/MLH/mlh-policies/blob/main/standard-hackathon-rules.md

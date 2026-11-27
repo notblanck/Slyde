@@ -1,0 +1,38 @@
+label: Startup or investor pitch
+rules:
+  - id: text-density
+    description: The pitch slide is hard to scan quickly
+    check:
+      kind: word_limit
+      limit: 32
+    severity: medium
+    why: Investors can miss the point or the proof while reading a crowded slide.
+    fix: Keep one claim and its strongest evidence. Move detailed assumptions and secondary metrics to backup.
+    source: https://www.ycombinator.com/library/4T-how-to-design-a-better-pitch-deck
+  - id: pitch-length
+    description: The live pitch has more than ten slides
+    check:
+      kind: slide_limit
+      limit: 10
+    severity: low
+    why: A long live pitch can delay the evidence and leave less room for investor questions.
+    fix: Use Kawasaki’s ten-slide guideline as a rehearsal target and put detail for due diligence in a separate appendix.
+    source: https://guykawasaki.com/the-only-10-slides-you-need-in-your-pitch/
+  - id: problem-to-proof
+    description: The pitch should connect the customer problem, solution, and proof
+    check:
+      kind: semantic
+      question: Is the customer pain specific, does the product address it, and is there credible evidence someone wants the solution?
+    severity: high
+    why: Investors need to distinguish a plausible market opportunity from a product description.
+    fix: Name the customer and pain, show what the product changes, and cite the strongest proof already present in the deck.
+    source: https://www.ycombinator.com/library/2u-how-to-build-your-seed-round-pitch-deck
+  - id: closing
+    description: The pitch needs a clear funding ask
+    check:
+      kind: semantic
+      question: Does the final slide say what the team is raising and what milestone the money will help reach?
+    severity: high
+    why: Investors cannot tell whether the request fits their mandate or what success would look like.
+    fix: State the amount, use of funds, and target milestone where provided. Mark any missing details for the founder to fill in.
+    source: https://www.ycombinator.com/library/2u-how-to-build-your-seed-round-pitch-deck

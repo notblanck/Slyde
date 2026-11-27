@@ -15,7 +15,7 @@
     <div class="intro-grid">
       <section class="intro" aria-labelledby="page-title">
         <h1 id="page-title">Review your<br class="desktop-break"> PowerPoint.</h1>
-        <p>See how much each slide asks your audience to read, what backs it up visually, and how the deck fits your time.</p>
+        <p>Find what to fix based on your presentation type, from crowded slides to pacing and readability.</p>
         <a class="sample-link" href="/api/analyze" download="slyde-sample.pptx">Download a sample deck <span aria-hidden="true">↓</span></a>
       </section>
       <form id="upload-form" class="panel" action="/api/analyze" method="post" enctype="multipart/form-data">
@@ -26,17 +26,8 @@
           <p id="file-limit" class="hint">.pptx up to 3.9 MB</p>
         </div>
         <label for="presentation-type">Presentation type</label>
-        <select id="presentation-type" name="presentation_type" required>
+        <select id="presentation-type" name="presentation_type" required disabled>
           <option value="" disabled selected>Choose a type</option>
-          <option>Casual or community talk</option>
-          <option>Business meeting or team update</option>
-          <option>Project review</option>
-          <option>Startup or investor pitch</option>
-          <option>Hackathon demo</option>
-          <option>Academic or research talk</option>
-          <option>Class, training, or workshop</option>
-          <option>Sales or customer proposal</option>
-          <option>Other or unsure</option>
         </select>
         <div class="field-row">
           <div>
@@ -50,7 +41,7 @@
         </div>
         <label for="goal">Goal <span>optional</span></label>
         <input id="goal" name="goal" type="text" maxlength="500" placeholder="e.g. decide whether to extend the pilot">
-        <button type="submit">Analyze slides</button>
+        <button type="submit" disabled>Analyze slides</button>
         <p id="status" class="status" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
@@ -61,6 +52,11 @@
           <p id="summary" class="hint"></p>
         </div>
         <a id="download-report" class="secondary-button" download="report.md">Download report</a>
+      </div>
+      <div class="findings-block">
+        <h3>Suggested fixes</h3>
+        <p id="no-findings" class="hint" hidden>The measurable checks found no issues for this rubric.</p>
+        <ul id="findings" class="findings"></ul>
       </div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Slide measurements">
         <table>

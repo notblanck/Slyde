@@ -1,0 +1,38 @@
+label: Business meeting or team update
+rules:
+  - id: text-density
+    description: The update has too much detail for a live meeting
+    check:
+      kind: word_limit
+      limit: 40
+    severity: medium
+    why: The meeting can turn into reading time, which leaves less room for questions and decisions.
+    fix: Put the status or decision first. Move background and supporting detail to a pre-read, notes, or backup slide.
+    source: https://www.aboutamazon.com/news/company-news/2017-letter-to-shareholders
+  - id: bullet-load
+    description: The update lists too many competing points
+    check:
+      kind: bullet_limit
+      limit: 4
+    severity: medium
+    why: The group may spend time on routine updates and miss the one issue that needs a decision.
+    fix: Keep the key update, its impact, and the question for the team. Group routine items in the notes or a pre-read.
+    source: https://www.atlassian.com/software/confluence/templates/decision
+  - id: opening
+    description: The meeting purpose should be explicit
+    check:
+      kind: semantic
+      question: Does the opening state the current situation and what participants should decide or learn in this meeting?
+    severity: high
+    why: Participants can hear the same update and come away with different expectations about what the meeting needs to accomplish.
+    fix: State the meeting outcome in the first headline. Name the decision if one is needed.
+    source: https://www.atlassian.com/software/confluence/templates/decision
+  - id: closing
+    description: The decision or next steps need an owner
+    check:
+      kind: semantic
+      question: Do the final slides make the decision, next step, owner, and timing clear when action is expected?
+    severity: high
+    why: A discussion can feel productive without generating an accountable next step.
+    fix: End with the decision or next step. Add the person responsible and the date when the deck provides them.
+    source: https://www.atlassian.com/software/confluence/templates/decision
